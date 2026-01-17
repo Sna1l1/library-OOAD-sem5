@@ -1,0 +1,163 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1>{{.Title}}</h1>
+        <p class="text-muted">{{if .IsEdit}}Update the book details below{{else}}Fill in the book details below{{end}}
+        </p>
+    </div>
+</div>
+
+{{if not .Publishers}}
+<!-- Publisher Missing -->
+<div class="alert alert-warning border-warning shadow-sm" role="alert">
+    <h4 class="alert-heading"><i class="bi bi-exclamation-triangle-fill text-warning"></i>Publisher Missing</h4>
+    <p>You currently have no publishers in your database. Please add a publisher first before creating a book.</p>
+    <hr>
+    <div class="d-flex justify-content-end">
+        <a href="/manage" class="btn btn-warning text-dark fw-bold"><i class="bi bi-plus-circle"></i> Create
+            Publisher</a>
+    </div>
+</div>
+{{else}}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="{{if .IsEdit}}/books/{{.Book.ID}}{{else}}/books{{end}}">
+
+                    <!-- Basic Info -->
+                    <h5 class="mb-3">Basic Information</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <label class="form-label">Title <span class="text-danger">*</span></label>
+                            <input type="text" name="title" class="form-control" required value="{{.Book.Title}}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">ISBN</label>
+                            <input type="text" name="isbn" class="form-control" value="{{.Book.ISBN}}">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Publication Year</label>
+                            <input type="number" name="publication_year" class="form-control" min="1000" max="2100"
+                                value="{{if .Book.PublicationYear}}{{.Book.PublicationYear}}{{end}}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Page Count</label>
+                            <input type="number" name="page_count" class="form-control" min="1"
+                                value="{{if .Book.PageCount}}{{.Book.PageCount}}{{end}}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Reading Status</label>
+                            <select name="status" class="form-select">
+                                <option value="Unread" {{if eq .Book.Status "Unread" }}selected{{end}}>Unread</option>
+                                <option value="Reading" {{if eq .Book.Status "Reading" }}selected{{end}}>Reading
+                                </option>
+                                <option value="Completed" {{if eq .Book.Status "Completed" }}selected{{end}}>Completed
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Relationships -->
+                    <h5 class="mb-3">Categorization</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Publisher <span class="text-danger">*</span></label>
+                            <select name="publisher_id" class="form-select" required>
+                                <option value="">-- Select Publisher --</option>
+                                {{range .Publishers}}
+                                <option value="{{.ID}}" {{if and $.Book.PublisherID (eq $.Book.PublisherID
+                                    .ID)}}selected{{end}}>{{.Name}}</option>
+                                {{end}}
+                            </select>
+                            <div class="form-text text-muted small">Required</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Series</label>
+                            <select name="series_id" class="form-select">
+                                <option value="">-- None --</option>
+                                {{range .Series}}
+                                <option value="{{.ID}}" {{if eq (derefUint $.Book.SeriesID) .ID}}selected{{end}}>
+                                    {{.Name}}</option>
+                                {{end}}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Category (Shelf)</label>
+                            <select name="category_id" class="form-select">
+                                <option value="">-- None --</option>
+                                {{range .Categories}}
+                                <option value="{{.ID}}" {{if eq (derefUint $.Book.CategoryID) .ID}}selected{{end}}>
+                                    {{.Name}}</option>
+                                {{end}}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Authors</label>
+                            <select name="author_ids" class="form-select" multiple size="4">
+                                {{$bookAuthors := .Book.Authors}}
+                                {{range .Authors}}
+                                <option value="{{.ID}}" {{range $bookAuthors}}{{if eq .ID $.ID}}selected{{end}}{{end}}>
+                                    {{.Name}}</option>
+                                {{end}}
+                            </select>
+                            <small class="text-muted">Hold Ctrl/Cmd to select multiple</small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Genres</label>
+                            <select name="genre_ids" class="form-select" multiple size="4">
+                                {{$bookGenres := .Book.Genres}}
+                                {{range .Genres}}
+                                <option value="{{.ID}}" {{range $bookGenres}}{{if eq .ID $.ID}}selected{{end}}{{end}}>
+                                    {{.Name}}</option>
+                                {{end}}
+                            </select>
+                            <small class="text-muted">Hold Ctrl/Cmd to select multiple</small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Topics</label>
+                            <select name="topic_ids" class="form-select" multiple size="4">
+                                {{$bookTopics := .Book.Topics}}
+                                {{range .Topics}}
+                                <option value="{{.ID}}" {{range $bookTopics}}{{if eq .ID $.ID}}selected{{end}}{{end}}>
+                                    {{.Name}}</option>
+                                {{end}}
+                            </select>
+                            <small class="text-muted">Hold Ctrl/Cmd to select multiple</small>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Notes -->
+                    <h5 class="mb-3">Notes</h5>
+                    <div class="mb-3">
+                        <textarea name="notes" class="form-control" rows="4"
+                            placeholder="Add your personal notes about this book...">{{.Book.Notes}}</textarea>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> {{if .IsEdit}}Update Book{{else}}Add Book{{end}}
+                        </button>
+                        <a href="/books" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
+{{end}}

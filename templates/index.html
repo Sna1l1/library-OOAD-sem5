@@ -1,0 +1,116 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1>Dashboard</h1>
+        <p class="text-muted">Welcome to your personal library</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-subtitle mb-2">Total Books</h6>
+                        <h2 class="card-title mb-0">{{.TotalBooks}}</h2>
+                    </div>
+                    <i class="bi bi-book fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-secondary text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-subtitle mb-2">Unread</h6>
+                        <h2 class="card-title mb-0">{{.UnreadCount}}</h2>
+                    </div>
+                    <i class="bi bi-bookmark fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-subtitle mb-2">Reading</h6>
+                        <h2 class="card-title mb-0">{{.ReadingCount}}</h2>
+                    </div>
+                    <i class="bi bi-book-half fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-subtitle mb-2">Completed</h6>
+                        <h2 class="card-title mb-0">{{.CompletedCount}}</h2>
+                    </div>
+                    <i class="bi bi-check-circle fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recommended Book -->
+{{if .RecommendedBook.ID}}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-inline-flex align-items-center bg-white rounded-pill px-3 py-2 border shadow-sm">
+            <i class="bi bi-stars text-warning me-2"></i>
+            <span class="text-muted small me-1">Suggestion:</span>
+            <a href="/books/{{.RecommendedBook.ID}}/edit"
+                class="fw-bold text-dark text-decoration-none">{{.RecommendedBook.Title}}</a>
+            {{if .RecommendedBook.Authors}}
+            <span class="text-muted small ms-1">by {{range $i, $author := .RecommendedBook.Authors}}{{if $i}},
+                {{end}}{{$author.Name}}{{end}}</span>
+            {{end}}
+        </div>
+    </div>
+</div>
+{{end}}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="/books/new" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Add New Book
+                    </a>
+                    <a href="/books" class="btn btn-outline-primary">
+                        <i class="bi bi-collection"></i> View Library
+                    </a>
+                    <a href="/manage" class="btn btn-outline-secondary">
+                        <i class="bi bi-gear"></i> Manage Authors/Genres
+                    </a>
+                    <a href="/export/csv" class="btn btn-outline-success">
+                        <i class="bi bi-download"></i> Export Library
+                    </a>
+                    <form action="/import/csv" method="POST" enctype="multipart/form-data" class="d-inline">
+                        <input type="file" name="file" accept=".csv" required class="d-none" id="csvFileInput"
+                            onchange="this.form.submit()">
+                        <label for="csvFileInput" class="btn btn-outline-info mb-0" style="cursor: pointer;">
+                            <i class="bi bi-upload"></i> Import Library
+                        </label>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

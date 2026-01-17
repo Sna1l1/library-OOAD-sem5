@@ -1,0 +1,132 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1>Manage Library Data</h1>
+        <p class="text-muted">Add authors, publishers, genres, topics, and categories here</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Authors -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-person"></i> Authors</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/authors" class="mb-3">
+                    <div class="input-group">
+                        <input type="text" name="name" class="form-control" placeholder="Author name" required>
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </div>
+                </form>
+                <ul class="list-group list-group-flush" style="max-height: 200px; overflow-y: auto;">
+                    {{range .Authors}}
+                    <li class="list-group-item">{{.Name}}</li>
+                    {{else}}
+                    <li class="list-group-item text-muted">No authors yet</li>
+                    {{end}}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Publishers -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-building"></i> Publishers</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/publishers" class="mb-3">
+                    <div class="input-group">
+                        <input type="text" name="name" class="form-control" placeholder="Publisher name" required>
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </div>
+                </form>
+                <ul class="list-group list-group-flush" style="max-height: 200px; overflow-y: auto;">
+                    {{range .Publishers}}
+                    <li class="list-group-item">{{.Name}}</li>
+                    {{else}}
+                    <li class="list-group-item text-muted">No publishers yet</li>
+                    {{end}}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Genres -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-tags"></i> Genres</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/genres" class="mb-3">
+                    <div class="input-group">
+                        <input type="text" name="name" class="form-control" placeholder="Genre name" required>
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </div>
+                </form>
+                <ul class="list-group list-group-flush" style="max-height: 200px; overflow-y: auto;">
+                    {{range .Genres}}
+                    <li class="list-group-item">{{.Name}}</li>
+                    {{else}}
+                    <li class="list-group-item text-muted">No genres yet</li>
+                    {{end}}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topics -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-hash"></i> Topics</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/topics" class="mb-3">
+                    <div class="input-group">
+                        <input type="text" name="name" class="form-control" placeholder="Topic name" required>
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </div>
+                </form>
+                <ul class="list-group list-group-flush" style="max-height: 200px; overflow-y: auto;">
+                    {{range .Topics}}
+                    <li class="list-group-item">{{.Name}}</li>
+                    {{else}}
+                    <li class="list-group-item text-muted">No topics yet</li>
+                    {{end}}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-folder"></i> Categories (Shelves)</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/categories" class="mb-3">
+                    <div class="input-group">
+                        <input type="text" name="name" class="form-control" placeholder="Category name" required>
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </div>
+                </form>
+                <ul class="list-group list-group-flush" style="max-height: 200px; overflow-y: auto;">
+                    {{range .Categories}}
+                    <li class="list-group-item">{{.Name}}</li>
+                    {{else}}
+                    <li class="list-group-item text-muted">No categories yet</li>
+                    {{end}}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
